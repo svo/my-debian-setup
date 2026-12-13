@@ -18,7 +18,7 @@ jobs:
         uses: addnab/docker-run-action@v3
         with:
           image: debian:12-slim
-          options: -v ${{ github.workspace }}:/work -w /work -e ANSIBLE_FORCE_COLOR=1
+          options: --privileged -v ${{ github.workspace }}:/work -w /work -e ANSIBLE_FORCE_COLOR=1
           shell: bash
           run: |
             apt-get update &&
@@ -39,7 +39,7 @@ jobs:
         uses: addnab/docker-run-action@v3
         with:
           image: ubuntu:22.04
-          options: -v ${{ github.workspace }}:/work -w /work -e ANSIBLE_FORCE_COLOR=1
+          options: --privileged -v ${{ github.workspace }}:/work -w /work -e ANSIBLE_FORCE_COLOR=1
           shell: bash
           run: |
             apt-get update &&
